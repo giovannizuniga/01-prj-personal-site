@@ -172,8 +172,8 @@ a:hover {
 /* Maroon background and gold outlined, white text for section headers - less bold for easier reading */
 #about h2,
 #skills h2,
-#hobbies h2,
-#contact h2 {
+#hobbies h2
+ {
   background-color: #500000; /* Texas State maroon */
   color: #fff; /* White text */
   font-weight: 450; /* Less bold than 'bold' */
@@ -183,8 +183,7 @@ a:hover {
   text-shadow:
     -1px -1px 0 #FFD700,
      1px -1px 0 #FFD700,
-    -1px  1px 0 #FFD700,
-     1px  1px 0 #FFD700;
+    -1px  1px 0 #FFD700;
   border-radius: 5px;
   margin-bottom: 20px;
 }
@@ -222,6 +221,7 @@ a:hover {
 
 /* Add a simple hover effect for interactivity */
 .hobby-img:hover {
+  transform: scale(2px) rotate(-7deg);
   box-shadow: 0 4px 16px rgba(80,0,0,0.18);
   border-color: #FFD700; /* Gold border on hover */
 }
