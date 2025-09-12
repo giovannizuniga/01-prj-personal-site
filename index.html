@@ -1,3 +1,5 @@
+<script src="https://kit.fontawesome.com/dd2868e307.js" crossorigin="anonymous"></script>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,40 +10,89 @@
 <body>
   <!-- Header section -->
   <header>
-    <h1>Welcome to My Personal Website</h1>
-    <p>This is where I will share my portfolio projects from my web development course.</p>
+    <!-- Navigation links to each section -->
+    <nav>
+  <a href="#home">Home</a> |
+  <a href="#about">About Me</a> |
+  <a href="#skills">Skills</a> |
+  <a href="#hobbies">Hobbies</a> |
+  <a href="#contact">Contact</a>
+    </nav>
+
   </header>
+
+
+  <!-- Home section -->
+  <section id="home">
+    <h2><img src="img/Headshot.jpg" alt="Headshot" style="height: 250px; border-radius: 50%; vertical-align: middle;"></h2>
+    <p>Welcome to my personal website! Here you can learn more about me, my skills, hobbies, and how to contact me.</p>
+  </section>
 
   <!-- About Me section -->
   <section id="about">
     <h2>About Me</h2>
-    <p>Hello! My name is [Your Name]. I am a student learning web development. I enjoy creating websites and learning new things about technology.</p>
+    <p>Hello! My name is Giovanni. I am a senior student at Texas State University learning web development. I enjoy everything technology related whether it be coding to soldering circuits.</p>
   </section>
 
   <!-- Skills section -->
   <section id="skills">
     <h2>Skills</h2>
+    <!-- Each skill and its icon are grouped together for better formatting -->
     <ul>
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript (learning soon!)</li>
+      <li>
+        <!-- HTML icon above the skill name -->
+        <i class="fa-brands fa-html5" style="font-size:36px; color:#e34c26;"></i><br>
+        HTML (learning)
+      </li>
+      <li>
+        <!-- CSS icon above the skill name -->
+        <i class="fa-brands fa-css3-alt" style="font-size:36px; color:#264de4;"></i><br>
+        CSS (learning)
+      </li>
+      <li>
+        <!-- JavaScript icon above the skill name -->
+        <i class="fa-brands fa-js" style="font-size:36px; color:#f0db4f;"></i><br>
+        JavaScript
+      </li>
+      <li>
+        <!-- C++ icon above the skill name (using terminal icon for simplicity) -->
+        <i class="fa-solid fa-terminal" style="font-size:36px; color:#555;"></i><br>
+        C++
+      </li>
     </ul>
   </section>
 
   <!-- Hobbies section -->
   <section id="hobbies">
     <h2>Hobbies</h2>
-    <ul>
-      <li>Reading</li>
-      <li>Playing video games</li>
-      <li>Drawing</li>
-    </ul>
+    <div class="hobbies-row">
+      <div class="hobby-card">
+        <img src="img/travel.jpeg" alt="Traveling" class="hobby-img">
+        <div class="hobby-label">Traveling</div>
+      </div>
+      <div class="hobby-card">
+        <img src="img/gaming.jpg" alt="Gaming" class="hobby-img">
+        <div class="hobby-label">
+          Gaming (<a href="https://steamcommunity.com/profiles/76561198056965128/" target="_blank">PC</a>, <a href="https://psnprofiles.com/Sneaky_Cub" target="_blank">console</a>)
+        </div>
+      </div>
+      <div class="hobby-card">
+        <img src="img/workout.jpg" alt="Working Out" class="hobby-img">
+        <div class="hobby-label">Working out</div>
+      </div>
+    </div>
   </section>
 
   <!-- Contact section -->
   <section id="contact">
     <h2>Contact</h2>
-    <p>You can reach me at: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+    <p>You can reach me at: </p>
+    <p>
+      <!-- LinkedIn and GitHub links -->
+      <a href="mailto:gaz9@txstate.edu" target="_blank">Bobcat Mail</a> |
+      <a href="https://www.linkedin.com/in/giovanni-zuniga-075129383/" target="_blank">LinkedIn</a> |
+      <a href="https://github.com/giovannizuniga/global-career-accelerator" target="_blank">GitHub</a>
+    </p>
   </section>
 </body>
 </html>
