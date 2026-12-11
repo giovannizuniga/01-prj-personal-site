@@ -1,98 +1,1684 @@
-<script src="https://kit.fontawesome.com/dd2868e307.js" crossorigin="anonymous"></script>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Personal Site</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Giovanni Zuniga — Information Technology Manager specializing in enterprise infrastructure, cybersecurity, industrial automation, software development, and supply chain systems.">
+
+<title>Giovanni Zuniga | IT Leadership & Technology</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b1220;
+  --surface:#111c2e;
+  --surface2:#17263b;
+  --text:#f4f7fb;
+  --muted:#a5b3c6;
+  --accent:#83a2ff;
+  --cyan:#5ee4d2;
+  --line:rgba(255,255,255,.1);
+  --max:1160px;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.container {
+  width:min(var(--max),90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:20;
+  background:rgba(11,18,32,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  font:700 22px 'Space Grotesk';
+  letter-spacing:-1px;
+}
+
+.brand span {
+  color:var(--cyan);
+}
+
+.nav-links {
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.nav-cta {
+  padding:10px 16px;
+  border:1px solid rgba(131,162,255,.45);
+  border-radius:8px;
+  color:var(--text)!important;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:var(--text);
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:760px;
+  padding:155px 0 105px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  isolation:isolate;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:760px;
+  height:760px;
+  right:-180px;
+  top:35px;
+  background:radial-gradient(
+    circle,
+    rgba(99,130,255,.2),
+    transparent 67%
+  );
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:70px;
+  align-items:center;
+}
+
+.eyebrow,
+.section-label {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:700;
+  color:var(--cyan);
+}
+
+.eyebrow {
+  margin-bottom:24px;
+}
+
+.hero h1 {
+  font:700 clamp(48px,7vw,82px)/1.04 'Space Grotesk';
+  letter-spacing:-4px;
+  max-width:760px;
+}
+
+.hero h1 span {
+  background:linear-gradient(110deg,#91a7ff,#5ee4d2);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-copy {
+  max-width:650px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  margin:26px 0 32px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 20px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.button-primary {
+  background:linear-gradient(110deg,#829aff,#637fe9);
+  color:#091222;
+}
+
+.button-primary:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px #637fe955;
+}
+
+.button-outline {
+  border:1px solid var(--line);
+}
+
+.button-outline:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+/* PROFESSIONAL PHOTO */
+
+.hero-card-wrap {
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+
+.hero-card {
+  width:min(350px,100%);
+  min-height:390px;
+  padding:34px 28px;
+  border-radius:24px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(145deg,#20334e,#101a2b 70%);
+  box-shadow:0 35px 100px #0008;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transform:rotate(2deg);
+}
+
+.monogram {
+  width:112px;
+  height:112px;
+  border-radius:28px;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  margin-bottom:25px;
+  border:1px solid #ffffff24;
+  box-shadow:0 12px 30px #0005;
+}
+
+.hero-card h2 {
+  font:600 25px 'Space Grotesk';
+}
+
+.hero-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+.hero-card .location {
+  margin-top:22px;
+  color:#d6e1ef;
+  font-size:12px;
+}
+
+.floating {
+  position:absolute;
+  background:#1a2a42;
+  border:1px solid var(--line);
+  padding:12px 15px;
+  border-radius:11px;
+  font-size:12px;
+  box-shadow:0 12px 30px #0005;
+}
+
+.float-a {
+  top:45px;
+  right:-8px;
+}
+
+.float-b {
+  bottom:40px;
+  left:-20px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:100px 0;
+}
+
+.section-label {
+  margin-bottom:13px;
+}
+
+.section-title {
+  font:700 clamp(34px,5vw,48px)/1.12 'Space Grotesk';
+  letter-spacing:-1.7px;
+  margin-bottom:18px;
+}
+
+.section-intro {
+  color:var(--muted);
+  max-width:700px;
+  font-size:14px;
+  line-height:1.9;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-panel {
+  padding:34px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#1a2a42,#111c2e);
+}
+
+.about-panel h3 {
+  font:600 21px 'Space Grotesk';
+  margin-bottom:12px;
+}
+
+.about-panel p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.focus-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:23px;
+}
+
+.focus-item {
+  background:#ffffff08;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px;
+  font-size:12px;
+  color:#dbe5f2;
+}
+
+.focus-item strong {
+  display:block;
+  color:var(--cyan);
+  font:600 19px 'Space Grotesk';
+  margin-bottom:3px;
+}
+
+/* EXPERTISE */
+
+.capabilities {
+  background:#0e1727;
+}
+
+.cap-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:42px;
+}
+
+.cap-card {
+  padding:25px 23px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  transition:.25s;
+}
+
+.cap-card:hover {
+  transform:translateY(-5px);
+  border-color:#829aff88;
+  background:var(--surface2);
+}
+
+.cap-icon {
+  font-size:26px;
+  margin-bottom:15px;
+}
+
+.cap-card h3 {
+  font:600 17px 'Space Grotesk';
+  margin-bottom:8px;
+}
+
+.cap-card p {
+  font-size:12px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
+
+.tag {
+  font-size:10px;
+  padding:5px 9px;
+  border-radius:5px;
+  background:#5ee4d210;
+  color:var(--cyan);
+}
+
+/* EXPERIENCE */
+
+.experience-list {
+  margin-top:42px;
+  position:relative;
+}
+
+.experience-list:before {
+  content:"";
+  position:absolute;
+  left:8px;
+  top:9px;
+  bottom:10px;
+  width:1px;
+  background:linear-gradient(var(--cyan),#829aff33);
+}
+
+.job {
+  position:relative;
+  padding:0 0 34px 38px;
+}
+
+.job:before {
+  content:"";
+  position:absolute;
+  left:2px;
+  top:8px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 0 5px #5ee4d21a;
+}
+
+.job-head {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:flex-start;
+}
+
+.job h3 {
+  font:600 19px 'Space Grotesk';
+}
+
+.job .role {
+  color:var(--cyan);
+  font-size:13px;
+  margin-top:3px;
+}
+
+.job .date {
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+
+.job ul {
+  margin:13px 0 0 18px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+}
+
+.job li {
+  padding-left:3px;
+  margin:4px 0;
+}
+
+.job .place {
+  font-size:11px;
+  color:#8292aa;
+  margin-top:3px;
+}
+
+/* MULTIPLE ROLES UNDER SAME EMPLOYER */
+
+.job-subrole {
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+
+.job-subhead {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+}
+
+.job-subrole .role {
+  color:var(--cyan);
+  font-size:13px;
+  margin:0;
+}
+
+.job-subrole .date {
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+
+.job-subrole ul {
+  margin:10px 0 0 18px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+}
+
+.job-subrole li {
+  padding-left:3px;
+  margin:4px 0;
+}
+
+/* EDUCATION */
+
+.education {
+  background:#0e1727;
+}
+
+.edu-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin-top:36px;
+}
+
+.edu-card {
+  padding:25px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--surface);
+}
+
+.edu-card .school {
+  font:600 18px 'Space Grotesk';
+}
+
+.edu-card .degree {
+  color:var(--cyan);
+  font-size:13px;
+  margin-top:7px;
+}
+
+.edu-card .date {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.cert-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+.cert {
+  border:1px solid var(--line);
+  background:#ffffff07;
+  padding:10px 13px;
+  border-radius:8px;
+  color:#dce6f4;
+  font-size:12px;
+}
+
+/* CONTACT */
+
+.contact {
+  background:linear-gradient(130deg,#182944,#111c2e);
+  text-align:center;
+}
+
+.contact .section-intro {
+  margin:0 auto;
+}
+
+.contact-links {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.contact-link {
+  padding:13px 19px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.contact-link:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+/* FOOTER */
+
+footer {
+  padding:27px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .65s,transform .65s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* TABLET */
+
+@media(max-width:850px) {
+  .hero-grid,
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    text-align:center;
+  }
+
+  .hero-copy {
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .hero-actions {
+    justify-content:center;
+  }
+
+  .hero-card-wrap {
+    margin-top:20px;
+  }
+
+  .cap-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .float-a {
+    right:8px;
+  }
+
+  .float-b {
+    left:8px;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:#111c2e;
+    padding:22px 5%;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  .nav-cta {
+    display:none;
+  }
+
+  .hero {
+    padding-top:130px;
+    min-height:auto;
+  }
+
+  .hero h1 {
+    letter-spacing:-2.5px;
+  }
+
+  .cap-grid,
+  .edu-grid {
+    grid-template-columns:1fr;
+  }
+
+  .job-head {
+    display:block;
+  }
+
+  .job .date {
+    display:inline-block;
+    margin-top:9px;
+  }
+
+  .job-subhead {
+    display:block;
+  }
+
+  .job-subrole .date {
+    display:inline-block;
+    margin-top:8px;
+  }
+
+  .focus-list {
+    grid-template-columns:1fr 1fr;
+  }
+
+  section {
+    padding:76px 0;
+  }
+
+  .hero-card {
+    min-height:340px;
+  }
+
+  .floating {
+    font-size:10px;
+    padding:10px 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+
+  * {
+    transition:none!important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <!-- Header section -->
-  <header>
-    <!-- Navigation links to each section -->
-    <nav>
-  <a href="#home">Home</a> |
-  <a href="#about">About Me</a> |
-  <a href="#skills">Skills</a> |
-  <a href="#hobbies">Hobbies</a> |
-  <a href="#contact">Contact</a>
+
+<!-- NAVIGATION -->
+
+<header class="site-header">
+  <div class="container nav">
+
+    <a class="brand" href="#home">
+      G<span>.</span>ZUNIGA
+    </a>
+
+    <button class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#capabilities">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-  </header>
+    <a class="nav-cta" href="mailto:gaz9@txstate.edu">
+      Let's connect ↗
+    </a>
 
+  </div>
+</header>
 
-  <!-- Home section -->
-  <section id="home">
-    <h2><img src="img/Headshot.jpg" alt="Headshot" style="height: 250px; border-radius: 50%; vertical-align: middle;"></h2>
-    <p>Welcome to my personal website! Here you can learn more about me, my skills, hobbies, and how to contact me.</p>
-  </section>
+<main>
 
-  <!-- About Me section -->
-  <section id="about">
-    <h2>About Me</h2>
-    <p>Hello! My name is Giovanni. I am a senior student at Texas State University learning web development. I enjoy everything technology related whether it be coding to soldering circuits.</p>
-  </section>
+<!-- HERO SECTION -->
 
-  <!-- Skills section -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <!-- Each skill and its icon are grouped together for better formatting -->
-    <ul>
-      <li>
-        <!-- HTML icon above the skill name -->
-        <i class="fa-brands fa-html5" style="font-size:36px; color:#e34c26;"></i><br>
-        HTML (learning)
-      </li>
-      <li>
-        <!-- CSS icon above the skill name -->
-        <i class="fa-brands fa-css3-alt" style="font-size:36px; color:#264de4;"></i><br>
-        CSS (learning)
-      </li>
-      <li>
-        <!-- JavaScript icon above the skill name -->
-        <i class="fa-brands fa-js" style="font-size:36px; color:#f0db4f;"></i><br>
-        JavaScript
-      </li>
-      <li>
-        <!-- C++ icon above the skill name (using terminal icon for simplicity) -->
-        <i class="fa-solid fa-terminal" style="font-size:36px; color:#555;"></i><br>
-        C++
-      </li>
-    </ul>
-  </section>
+<section class="hero" id="home">
+  <div class="container hero-grid">
 
-  <!-- Hobbies section -->
-  <section id="hobbies">
-    <h2>Hobbies</h2>
-    <div class="hobbies-row">
-      <div class="hobby-card">
-        <img src="img/travel.jpeg" alt="Traveling" class="hobby-img">
-        <div class="hobby-label">Traveling</div>
+    <div class="reveal">
+
+      <div class="eyebrow">
+        Technology leadership · Infrastructure · Automation
       </div>
-      <div class="hobby-card">
-        <img src="img/gaming.jpg" alt="Gaming" class="hobby-img">
-        <div class="hobby-label">
-          Gaming (<a href="https://steamcommunity.com/profiles/76561198056965128/" target="_blank">PC</a>, <a href="https://psnprofiles.com/Sneaky_Cub" target="_blank">console</a>)
-        </div>
+
+      <h1>
+        Building reliable systems.<br>
+        <span>Enabling better work.</span>
+      </h1>
+
+      <p class="hero-copy">
+        I'm Giovanni Zuniga, an Information Technology Manager
+        with a background spanning enterprise infrastructure,
+        cybersecurity, software development, industrial automation,
+        and supply chain operations. I connect technology with
+        business needs to build scalable systems, streamline
+        processes, and improve performance.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="#experience">
+          Explore my experience ↗
+        </a>
+
+        <a class="button button-outline" href="#contact">
+          Get in touch
+        </a>
       </div>
-      <div class="hobby-card">
-        <img src="img/workout.jpg" alt="Working Out" class="hobby-img">
-        <div class="hobby-label">Working out</div>
-      </div>
+
     </div>
-  </section>
 
-  <!-- Contact section -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>You can reach me at: </p>
-    <p>
-      <!-- LinkedIn and GitHub links -->
-      <a href="mailto:gaz9@txstate.edu" target="_blank">Bobcat Mail</a> |
-      <a href="https://www.linkedin.com/in/giovanni-zuniga-075129383/" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/giovannizuniga/global-career-accelerator" target="_blank">GitHub</a>
+    <!-- YOUR PROFESSIONAL PHOTO -->
+
+    <div class="hero-card-wrap reveal">
+
+      <div class="hero-card">
+
+        <img
+          class="monogram"
+          src="img/professional.png"
+          alt="Professional headshot of Giovanni Zuniga"
+        >
+
+        <h2>Giovanni Zuniga</h2>
+
+        <p>INFORMATION TECHNOLOGY MANAGER</p>
+
+        <div class="location">
+          Cypress, Texas · United States
+        </div>
+
+      </div>
+
+      <div class="floating float-a">
+        ⚙ Enterprise IT &amp; automation
+      </div>
+
+      <div class="floating float-b">
+        ↗ Technology meets operations
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        01 / Professional profile
+      </div>
+
+      <h2 class="section-title">
+        Technical depth.<br>
+        Operational perspective.
+      </h2>
+
+      <p class="section-intro">
+        I bring together hands-on technical experience and
+        strategic leadership across IT infrastructure, business
+        systems, and supply chain environments. My work includes
+        designing and managing networks and servers, integrating
+        software with equipment, strengthening identity and access
+        controls, and supporting process automation.
+      </p>
+
+      <br>
+
+      <p class="section-intro">
+        My supply chain experience includes inventory control,
+        distribution, procurement, logistics, and ERP/WMS platforms
+        such as SAP and RedPrairie (Blue Yonder legacy). I focus on
+        translating complex technical challenges into practical
+        solutions aligned with organizational goals.
+      </p>
+
+    </div>
+
+    <aside class="about-panel reveal">
+
+      <h3>How I create value</h3>
+
+      <p>
+        Combining systems thinking, process knowledge, and
+        collaborative leadership to improve reliability,
+        productivity, security, and the flow of work.
+      </p>
+
+      <div class="focus-list">
+
+        <div class="focus-item">
+          <strong>IT</strong>
+          Infrastructure &amp; operations
+        </div>
+
+        <div class="focus-item">
+          <strong>OT</strong>
+          Industrial automation
+        </div>
+
+        <div class="focus-item">
+          <strong>Sec</strong>
+          Cybersecurity &amp; identity
+        </div>
+
+        <div class="focus-item">
+          <strong>Ops</strong>
+          Supply chain systems
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+<!-- EXPERTISE SECTION -->
+
+<section class="capabilities" id="capabilities">
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        02 / Core expertise
+      </div>
+
+      <h2 class="section-title">
+        Technology across the stack.
+      </h2>
+
+      <p class="section-intro">
+        A cross-functional toolkit for enterprise environments,
+        business operations, and connected industrial systems.
+      </p>
+
+    </div>
+
+    <div class="cap-grid">
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">🌐</div>
+        <h3>Enterprise Infrastructure</h3>
+
+        <p>
+          Network architecture, LAN/WAN, servers, workstations,
+          firewalls, Active Directory, and systems administration.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Networks</span>
+          <span class="tag">Servers</span>
+          <span class="tag">Active Directory</span>
+        </div>
+      </article>
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">🛡️</div>
+        <h3>Cybersecurity &amp; Identity</h3>
+
+        <p>
+          Identity security, user permissions, access controls,
+          companywide security policies, and digital asset protection.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Azure</span>
+          <span class="tag">Entra ID</span>
+          <span class="tag">Microsoft 365</span>
+        </div>
+      </article>
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">🤖</div>
+        <h3>Industrial Automation</h3>
+
+        <p>
+          PLC programming and machinery integration, including
+          industrial robotics, servos, and SCADA system development.
+        </p>
+
+        <div class="tags">
+          <span class="tag">PLC</span>
+          <span class="tag">SCADA</span>
+          <span class="tag">Robotics</span>
+        </div>
+      </article>
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">💻</div>
+        <h3>Software &amp; Programming</h3>
+
+        <p>
+          Custom solutions, software and hardware integration,
+          troubleshooting, and automation of manual workflows.
+        </p>
+
+        <div class="tags">
+          <span class="tag">C / C++</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">HTML / CSS</span>
+        </div>
+      </article>
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">📦</div>
+        <h3>Supply Chain &amp; ERP/WMS</h3>
+
+        <p>
+          Inventory, distribution, logistics, procurement,
+          warehouse operations, and enterprise process integration.
+        </p>
+
+        <div class="tags">
+          <span class="tag">SAP ERP</span>
+          <span class="tag">RedPrairie</span>
+          <span class="tag">Blue Yonder</span>
+        </div>
+      </article>
+
+      <article class="cap-card reveal">
+        <div class="cap-icon">📈</div>
+        <h3>IT Strategy &amp; Leadership</h3>
+
+        <p>
+          Technology planning, project coordination, operational
+          improvement, stakeholder communication, and team support.
+        </p>
+
+        <div class="tags">
+          <span class="tag">IT Management</span>
+          <span class="tag">Process Improvement</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL EXPERIENCE -->
+
+<section id="experience">
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        03 / Career history
+      </div>
+
+      <h2 class="section-title">
+        Experience built across IT &amp; operations.
+      </h2>
+
+      <p class="section-intro">
+        A career spanning technology management, warehouse systems,
+        technical services, fulfillment operations, and inventory
+        management.
+      </p>
+
+    </div>
+
+    <div class="experience-list">
+
+      <!-- GREENLAND INNOVATIONS -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>GreenLand Innovations</h3>
+
+            <div class="role">
+              Information Technology Manager
+            </div>
+
+            <div class="place">
+              Waller, Texas, United States
+            </div>
+          </div>
+
+          <span class="date">
+            March 2026 – Present
+          </span>
+
+        </div>
+
+        <ul>
+          <li>
+            Develop and execute IT strategies aligned with business
+            objectives, technology upgrades, process optimization,
+            and server-based equipment automation.
+          </li>
+
+          <li>
+            Oversee daily IT operations across networks, servers,
+            workstations, peripherals, software, accounts,
+            permissions, and access controls.
+          </li>
+
+          <li>
+            Designed and implemented internal LAN/WAN infrastructure,
+            firewall rules, and Active Directory; the résumé reports
+            99.9% uptime and secure data transmission.
+          </li>
+
+          <li>
+            Lead ERP implementations, data-capture initiatives,
+            and infrastructure upgrades while minimizing
+            operational disruption.
+          </li>
+
+          <li>
+            Established companywide security policies for electronic
+            assets, network resources, and physical key-card access.
+          </li>
+
+          <li>
+            Installed and maintained warehouse automation,
+            including PLC programming for an ARM 6-axis industrial
+            robot and various servos.
+          </li>
+        </ul>
+
+      </article>
+
+      <!-- BEST BUY: BOTH POSITIONS UNDER ONE EMPLOYER -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>Best Buy</h3>
+
+            <div class="place">
+              Houston, Texas, United States
+            </div>
+          </div>
+
+        </div>
+
+        <!-- WCS ROLE -->
+
+        <div class="job-subrole">
+
+          <div class="job-subhead">
+
+            <div class="role">
+              Warehouse Clerical Support Administrator (WCS)
+            </div>
+
+            <span class="date">
+              June 2018 – September 2026
+            </span>
+
+          </div>
+
+          <ul>
+
+            <li>
+              Managed inventory and asset-tracking systems using
+              computer databases; verified shipments, processed
+              returns, and maintained equipment records.
+            </li>
+
+            <li>
+              Coordinated with vendors, contractors, and internal teams;
+              supervised employees and supported procedural compliance.
+            </li>
+
+            <li>
+              Maintained safe handling and storage of equipment
+              and materials.
+            </li>
+
+            <li>
+              Led ERP improvements on WMS platforms, including
+              RedPrairie (Blue Yonder) and internal proprietary software.
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- AGENT ROLE -->
+
+        <div class="job-subrole">
+
+          <div class="job-subhead">
+
+            <div class="role">
+              Agent
+            </div>
+
+            <span class="date">
+              2023 – 2024
+            </span>
+
+          </div>
+
+          <ul>
+
+            <li>
+              Installed, configured, and supported audiovisual,
+              networking, computing, and smart-home systems.
+            </li>
+
+            <li>
+              Assisted clients with presentation, streaming, and
+              collaboration technology; diagnosed and resolved
+              hardware, software, and connectivity issues onsite.
+            </li>
+
+            <li>
+              Coordinated installations with vendors and service
+              partners, maintained service and asset records,
+              and trained new technicians.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </article>
+
+      <!-- AMAZON -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>Amazon Fulfillment Center</h3>
+
+            <div class="role">
+              Process Assistant
+            </div>
+          </div>
+
+          <span class="date">
+            October 2022 – October 2024
+          </span>
+
+        </div>
+
+        <ul>
+
+          <li>
+            Supported daily department operations through labor
+            allocation, meetings, job assignments, and coordination
+            with internal and external partners.
+          </li>
+
+          <li>
+            Tracked labor hours, supported pre-shift planning,
+            and reported performance feedback to management.
+          </li>
+
+          <li>
+            Coached associates, collaborated with leadership on
+            production goals, and participated in cross-training
+            for automation engineering (PLC and schematics).
+          </li>
+
+        </ul>
+
+      </article>
+
+      <!-- WALMART -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>Walmart Distribution Center</h3>
+
+            <div class="role">
+              Warehouse Associate
+            </div>
+          </div>
+
+          <span class="date">
+            November 2015 – December 2017
+          </span>
+
+        </div>
+
+        <ul>
+
+          <li>
+            Handled conveyor-based truck loading, production quotas,
+            and safe-work practices for new employees.
+          </li>
+
+          <li>
+            Maintained conveyor operations by clearing jams,
+            shutting down damaged lines, and reporting
+            equipment conditions.
+          </li>
+
+        </ul>
+
+      </article>
+
+      <!-- OCEANEX -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>Oceanex Services International</h3>
+
+            <div class="role">
+              Warehouse Associate
+            </div>
+          </div>
+
+          <span class="date">
+            August 2014 – September 2015
+          </span>
+
+        </div>
+
+        <ul>
+
+          <li>
+            Operated forklifts, sorted and transported pallets,
+            and loaded and unloaded cargo.
+          </li>
+
+          <li>
+            Managed package inventory, checked part numbers,
+            maintained parts lists, and validated processed orders.
+          </li>
+
+        </ul>
+
+      </article>
+
+      <!-- TEXAS BRAKES -->
+
+      <article class="job reveal">
+
+        <div class="job-head">
+
+          <div>
+            <h3>Texas Brakes and Alignment</h3>
+
+            <div class="role">
+              Parts Manager
+            </div>
+          </div>
+
+          <span class="date">
+            January 2012 – August 2014
+          </span>
+
+        </div>
+
+        <ul>
+
+          <li>
+            Managed specialty and general parts sourcing, inventory,
+            vendor returns, and monthly and quarterly sales reporting.
+          </li>
+
+          <li>
+            Prepared customer receipts, recommended and sold
+            automotive parts and services, and supervised
+            and trained employees.
+          </li>
+
+        </ul>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION AND CERTIFICATIONS -->
+
+<section class="education" id="education">
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        04 / Education &amp; credentials
+      </div>
+
+      <h2 class="section-title">
+        Continuous learning.
+      </h2>
+
+      <p class="section-intro">
+        Formal education and certifications supporting a career
+        in technology, software, and cybersecurity.
+      </p>
+
+    </div>
+
+    <div class="edu-grid">
+
+      <article class="edu-card reveal">
+
+        <div class="school">
+          Strayer University
+        </div>
+
+        <div class="degree">
+          Master of Cybersecurity
+        </div>
+
+        <div class="date">
+          April 2026 – June 2027
+        </div>
+
+      </article>
+
+      <article class="edu-card reveal">
+
+        <div class="school">
+          Texas State University
+        </div>
+
+        <div class="degree">
+          Bachelor of Computer Science
+        </div>
+
+        <div class="date">
+          2025
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="reveal" style="margin-top:34px">
+
+      <h3 style="font:600 19px 'Space Grotesk'">
+        Certifications
+      </h3>
+
+      <div class="cert-list">
+
+        <span class="cert">
+          Web Development Certification
+        </span>
+
+        <span class="cert">
+          AI-Powered JavaScript Certification
+        </span>
+
+        <span class="cert">
+          AI Professional Skills Certification
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="reveal" style="margin-top:30px">
+
+      <h3 style="font:600 19px 'Space Grotesk'">
+        Additional strengths
+      </h3>
+
+      <div class="cert-list">
+
+        <span class="cert">English &amp; Spanish</span>
+        <span class="cert">Systems integration</span>
+        <span class="cert">Process automation</span>
+        <span class="cert">Project management</span>
+        <span class="cert">Technology leadership</span>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container reveal">
+
+    <div class="section-label">
+      05 / Contact
+    </div>
+
+    <h2 class="section-title">
+      Let's build what comes next.
+    </h2>
+
+    <p class="section-intro">
+      For conversations about enterprise technology,
+      infrastructure, automation, cybersecurity, or collaboration,
+      feel free to reach out.
     </p>
-  </section>
+
+    <div class="contact-links">
+
+      <a class="contact-link"
+         href="mailto:gaz9@txstate.edu">
+        ✉ gaz9@txstate.edu
+      </a>
+
+      <a class="contact-link"
+         href="https://www.linkedin.com/in/giovanni-adrian-zuniga"
+         target="_blank"
+         rel="noopener noreferrer">
+        ↗ LinkedIn
+      </a>
+
+      <a class="contact-link"
+         href="https://github.com/giovannizuniga"
+         target="_blank"
+         rel="noopener noreferrer">
+        ⌘ GitHub
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <span>
+      © <span id="year"></span>
+      Giovanni Zuniga. All rights reserved.
+    </span>
+
+    <span>
+      Technology · Operations · Continuous improvement
+    </span>
+
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuButton = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuButton.addEventListener('click', () => {
+
+  const open = navLinks.classList.toggle('open');
+
+  menuButton.setAttribute(
+    'aria-expanded',
+    String(open)
+  );
+
+  menuButton.textContent = open ? '×' : '☰';
+
+});
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    navLinks.classList.remove('open');
+
+    menuButton.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+    menuButton.textContent = '☰';
+
+  });
+
+});
+
+// SCROLL REVEAL ANIMATIONS
+
+const observer = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+  { threshold: .12 }
+);
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
